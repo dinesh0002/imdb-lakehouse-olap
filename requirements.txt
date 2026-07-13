@@ -1,0 +1,6 @@
+requests==2.34.0
+kaggle==2.2.0
+duckdb==1.5.4
+python-dotenv==1.0.1
+pyyaml==6.0.2
+pyspark==4.0.0

@@ -1,0 +1,96 @@
+raw_load_path: ./data/raw_layer
+staging_load_path: ./data/staging_layer
+marts_load_path: ./data/marts_layer
+duckdb_load_path: ./data/duckdb_layer
+dataset: ashirwadsangwan/imdb-dataset
+
+csv_config:
+  sep:
+    tsv: \t
+  treat_null: "\\N"
+
+stg_tables:
+  stg_title_basics:
+    raw_file_name: title.basics.tsv
+    partition_by: startYear
+    schema:
+      - name: tconst
+        type: string
+      - name: titleType
+        type: string
+      - name: primaryTitle
+        type: string
+      - name: originalTitle
+        type: string
+      - name: isAdult
+        type: int
+      - name: startYear
+        type: int
+      - name: endYear
+        type: int
+      - name: runtimeMinutes
+        type: int
+      - name: genres
+        type: string
+  stg_title_akas:
+    raw_file_name: title.akas.tsv
+    partition_by: region
+    schema:
+      - name: titleId
+        type: string
+      - name: ordering
+        type: int
+      - name: title
+        type: string
+      - name: region
+        type: string
+      - name: language
+        type: string
+      - name: types
+        type: string
+      - name: attributes
+        type: string
+      - name: isOriginalTitle
+        type: int
+  stg_title_principals:
+    raw_file_name: title.principals.tsv
+    partition_by: null
+    schema:
+      - name: tconst
+        type: string
+      - name: ordering
+        type: int
+      - name: nconst
+        type: string
+      - name: category
+        type: string
+      - name: job
+        type: string
+      - name: characters
+        type: string
+  stg_title_ratings:
+    raw_file_name: title.ratings.tsv
+    partition_by: null
+    schema:
+      - name: tconst
+        type: string
+      - name: averageRating
+        type: double
+      - name: numVotes
+        type: int
+  stg_name_basics:
+    raw_file_name: name.basics.tsv
+    partition_by: null
+    schema:
+      - name: nconst
+        type: string
+      - name: primaryName
+        type: string
+      - name: birthYear
+        type: int
+      - name: deathYear
+        type: int
+      - name: primaryProfession
+        type: string
+      - name: knownForTitles
+        type: string
